@@ -134,7 +134,7 @@
   "item.minecraft.tipped_arrow.effect.consecration": "祝圣之箭",
   "item.minecraft.tipped_arrow.effect.dissolving": "溶解之箭",
 
-  "tooltip.vampiresdelight.for_faction": "适用于: %s",
+  "tooltip.vampiresdelight.for_faction": "阵营: %s",
   "tooltip.vampiresdelight.hold_shift_for_info": "按住 [%s] 以了解更多信息",
   "tooltip.vampiresdelight.shift": "Shift",
   "tooltip.vampiresdelight.creative_only_potion": "不适用于生存模式",
@@ -153,7 +153,7 @@
   "effect.vampiresdelight.fog_vision": "迷雾视觉",
   "effect.vampiresdelight.fog_vision.description": "在吸血鬼迷雾中拥有更远的视距",
   "effect.vampiresdelight.consecration": "祝圣",
-  "effect.vampiresdelight.consecration.description": "驱散不洁之灵（默认为鬼魂与幻翼）。吸血鬼不可拥有此效果。",
+  "effect.vampiresdelight.consecration.description": "从恶灵的手中保护你，譬如幻翼与鬼魂",
   "effect.vampiresdelight.dissolving": "溶解",
   "effect.vampiresdelight.dissolving.description": "逐渐磨损穿着的盔甲。皮革、锁链以及金制盔甲可被完全损坏。",
 
@@ -181,7 +181,7 @@
   "advancement.vampiresdelight.get_vampire_orchid.desc": "在吸血鬼森林里找到吸血鬼兰花，或干脆从流浪商人手里购买。",
   "advancement.vampiresdelight.plant_vampire_orchid_crop": "病痛之美",
   "advancement.vampiresdelight.plant_vampire_orchid_crop.desc": "在诅咒耕地或血染耕地上种植吸血鬼兰花种子。",
-  "advancement.vampiresdelight.get_orchid_tea": "只是刚入口时有点儿疼",
+  "advancement.vampiresdelight.get_orchid_tea": "苦尽甘来",
   "advancement.vampiresdelight.get_orchid_tea.desc": "冲泡一些兰花茶。饮用它的普通人将感染吸血鬼之疾。可能有点儿辣。",
   "advancement.vampiresdelight.bloody_rich_soil": "鲜血咕咚",
   "advancement.vampiresdelight.bloody_rich_soil.desc": "将纯净血液倒在沃土上来获取血染泥土。",
@@ -189,19 +189,19 @@
   "advancement.vampiresdelight.pour_blood_wine.desc": "用你自己的双手把血酒倒进杯子里，而不是工作台。",
   "advancement.vampiresdelight.place_blood_wine_bottle_on_shelf": "鲜血美酒醉真知",
   "advancement.vampiresdelight.place_blood_wine_bottle_on_shelf.desc": "把血酒放在酒架上。",
-  "advancement.vampiresdelight.get_human_eye": "《带上她的眼睛》",
+  "advancement.vampiresdelight.get_human_eye": "带上他的眼睛",
   "advancement.vampiresdelight.get_human_eye.desc": "用小刀在任意人型生物上寻觅人类眼球，譬如村民和吸血鬼猎人。",
 
   "subtitles.vampiresdelight.block.blood_poured": "血液被倒出",
   "subtitles.vampiresdelight.block.bottle_breaks": "玻璃瓶碎裂",
   "subtitles.vampiresdelight.item.pouring_short": "倒饮料",
   "subtitles.vampiresdelight.metal_pipe": "*钢管掉落",
-  "subtitles.vampiresdelight.triangle": "敲响三角铁",
+  "subtitles.vampiresdelight.triangle": "三角铁鸣响",
   "subtitles.vampiresdelight.entity.alchemical_cocktail.throw": "丢出炼金鸡尾酒",
 
   "gui.vampiresdelight.jei.pouring": "倒出",
   "gui.vampiresdelight.jei.spilling_blood": "倒血",
   "gui.vampiresdelight.jei.info.human_eye": "作为吸血鬼食物的配料之一。看着令人作呕。\n\n切碎村民、掠夺者、吸血鬼猎人以及其他人类生物来获取它。",
-  "gui.vampiresdelight.jei.info.black_mushroom": "黑蘑菇偶见于吸血鬼森林。\n\n骨粉可以使其成长至巨型。",
+  "gui.vampiresdelight.jei.info.black_mushroom": "黑蘑菇偶见于吸血鬼森林。\n\n骨粉可以使其生长为巨型黑蘑菇。",
   "gui.vampiresdelight.jei.info.wild_garlic": "大蒜常见于气候温和的野外，譬如平原与森林。"
 }
