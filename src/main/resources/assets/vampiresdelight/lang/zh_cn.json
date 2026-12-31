@@ -136,7 +136,7 @@
   "entity.vampiresdelight.alchemical_cocktail": "炼金鸡尾酒",
 
   "effect.vampiresdelight.blessing": "祝福",
-  "effect.vampiresdelight.blessing.description": "驱散周围的不洁之灵（如幻翼/鬼魂）",
+  "effect.vampiresdelight.blessing.description": "从恶灵的手中保护你，譬如幻翼与鬼魂",
 
   "item.minecraft.potion.effect.blessing": "祝福药水",
   "item.minecraft.splash_potion.effect.blessing": "喷溅型祝福药水",
@@ -172,7 +172,7 @@
   "vampiresdelight.tooltip.alchemical_cocktail.burn_land_disabled": "因为服务器设置，不能在地面上燃着",
   "vampiresdelight.tooltip.alchemical_cocktail.splash_radius": "溅射半径： %s",
   "vampiresdelight.tooltip.pourable_drink_item": "要将饮料从这个酒瓶倒入玻璃瓶中，就先一只手拿着酒瓶，另一只手拿着玻璃瓶，然后按住右键。",
-  "vampiresdelight.tooltip.for_faction": "适用于: %s",
+  "vampiresdelight.tooltip.for_faction": "阵营: %s",
   "vampiresdelight.tooltip.hold_shift_for_info": "按住 [%s] 以了解更多信息",
   "vampiresdelight.tooltip.shift": "Shift",
 
@@ -201,7 +201,7 @@
   "vampiresdelight.advancement.consume_disgusting_food": "恶心！",
   "vampiresdelight.advancement.consume_disgusting_food.desc": "食用任意不属于你的阵营的恶心食品。",
 
-  "vampiresdelight.advancement.get_weathered_letter": "风化的信件",
+  "vampiresdelight.advancement.get_weathered_letter": "百年同人纪念",
   "vampiresdelight.advancement.get_weathered_letter.desc": "在地牢或是与本模组有关的建筑中找到一封风化的信件。",
 
   "vampiresdelight.advancement.pour_dandelion_beer": "我就知道你们精灵毫无荣誉可言！",
@@ -216,7 +216,7 @@
   "vampiresdelight.advancement.get_vampire_orchid.desc": "在吸血鬼森林里找到吸血鬼兰花，或干脆从流浪商人手里购买。",
   "vampiresdelight.advancement.plant_vampire_orchid_crop": "病痛之美",
   "vampiresdelight.advancement.plant_vampire_orchid_crop.desc": "在诅咒或血染耕地上种植吸血鬼兰花种子。",
-  "vampiresdelight.advancement.get_orchid_tea": "只是刚入口时有点儿疼",
+  "vampiresdelight.advancement.get_orchid_tea": "苦尽甘来",
   "vampiresdelight.advancement.get_orchid_tea.desc": "冲泡一些兰花茶。饮用它的普通人将感染吸血鬼之疾。可能有点儿辣。",
 
   "vampiresdelight.advancement.pour_blood_wine": "尝起来正像我记得的那样......",
@@ -224,7 +224,7 @@
   "vampiresdelight.advancement.place_blood_wine_bottle_on_shelf": "鲜血美酒醉真知",
   "vampiresdelight.advancement.place_blood_wine_bottle_on_shelf.desc": "把血酒放在酒架上。",
 
-  "vampiresdelight.advancement.get_human_eye": "《带上她的眼睛》",
+  "vampiresdelight.advancement.get_human_eye": "带上他的眼睛",
   "vampiresdelight.advancement.get_human_eye.desc": "用小刀在任意人型生物上寻觅人类眼球，譬如村民和吸血鬼猎人。",
 
   "vampiresdelight.advancement.get_clothes_dissolving_potion": "给男人最棒的礼物",
@@ -233,7 +233,7 @@
   "vampiresdelight.subtitles.block.bottle_breaks": "玻璃瓶碎裂",
   "vampiresdelight.subtitles.item.pouring_short": "倒饮料",
   "vampiresdelight.subtitles.metal_pipe": "*钢管掉落",
-  "vampiresdelight.subtitles.triangle": "敲响三角铁",
+  "vampiresdelight.subtitles.triangle": "三角铁被敲响",
   "vampiresdelight.subtitles.entity.alchemical_cocktail.throw": "丢出炼金鸡尾酒",
 
   "stat.vampiresdelight.disgusting_food_consumed": "食用了恶心的食物",
@@ -251,7 +251,7 @@
   "vampiresdelight.jei.pouring": "倒酒",
   "vampiresdelight.jei.spilling_blood": "倒血",
   "vampiresdelight.jei.info.human_eye": "作为吸血鬼食物的配料之一。看着很恶心。\\n\\n切碎村民、掠夺者、吸血鬼猎人以及其他人类生物来获取它。",
-  "vampiresdelight.jei.info.black_mushroom": "黑蘑菇偶见于吸血鬼森林。\\n\\n骨粉可以使其成长至巨型。",
+  "vampiresdelight.jei.info.black_mushroom": "黑蘑菇偶见于吸血鬼森林。\\n\\n骨粉可以使其生长为巨型黑蘑菇。",
   "vampiresdelight.jei.info.wild_garlic": "大蒜常见于气候温和的野外，譬如平原与森林。",
 
   "tag.item.vampiresdelight.vampire_food": "吸血鬼食物",
@@ -261,17 +261,17 @@
   "tag.item.vampiresdelight.enchantable.vampire_bite": "可附魔吸血鬼之咬",
   "tag.item.vampiresdelight.wine_shelf_bottles": "酒架瓶",
   "tag.item.vampiresdelight.beer_bottles": "啤酒瓶",
-  "tag.item.vampiresdelight.wine_bottles": "葡萄酒瓶",
+  "tag.item.vampiresdelight.wine_bottles": "血酒瓶",
 
   "tag.block.vampiresdelight.wine_shelves": "酒架",
-  "tag.block.vampiresdelight.drops_orchid_cake_slice": "掉落的兰花蛋糕片",
-  "tag.block.vampiresdelight.black_mushroom_grow_block": "黑蘑菇可生长方块",
-  "tag.block.vampiresdelight.cursed_plants": "诅咒植物",
+  "tag.block.vampiresdelight.drops_orchid_cake_slice": "兰花蛋糕切片",
+  "tag.block.vampiresdelight.black_mushroom_grow_block": "可生长黑蘑菇的方块",
+  "tag.block.vampiresdelight.cursed_plants": "被诅咒的植物",
 
-  "tag.worldgen.biome.vampiresdelight.has_structure.lost_carriage": "可生成失落马车",
+  "tag.worldgen.biome.vampiresdelight.has_structure.lost_carriage": "可生成遗失的运输车结构",
 
-  "tag.entity_type.vampiresdelight.unholy_spirits": "不洁之灵（幻翼与鬼魂）",
-  "tag.entity_type.vampiresdelight.drops_human_eye": "掉落人眼",
+  "tag.entity_type.vampiresdelight.unholy_spirits": "邪灵（幻翼与鬼魂）",
+  "tag.entity_type.vampiresdelight.drops_human_eye": "掉落人类眼球",
 
   "vampiresdelight.configuration.village": "村庄",
   "vampiresdelight.configuration.farmersBuyGarlic": "农民收购大蒜",
@@ -298,14 +298,14 @@
   "vampiresdelight.configuration.alchemicalCocktailStackSize.tooltip": "炼金鸡尾酒的最大堆叠数量为多少？",
 
   "vampiresdelight.configuration.effects": "效果",
-  "vampiresdelight.configuration.replaceWeirdJellySunscreenWithJumpBoost": "古怪的果冻防晒改为跳跃提升",
+  "vampiresdelight.configuration.replaceWeirdJellySunscreenWithJumpBoost": "古怪的果冻防晒效果改为跳跃提升效果",
   "vampiresdelight.configuration.replaceWeirdJellySunscreenWithJumpBoost.tooltip": "是否将古怪的果冻的防晒效果替换为跳跃提升？",
   "vampiresdelight.configuration.batMeatWithersHumans": "蝙蝠肉使玩家凋零",
-  "vampiresdelight.configuration.batMeatWithersHumans.tooltip": "玩家食用蝙蝠肉及其制品时，是否有概率获得凋零？关闭则改为中毒而非凋零。",
+  "vampiresdelight.configuration.batMeatWithersHumans.tooltip": "玩家食用蝙蝠肉及其制品时，是否有概率获得凋零效果？关闭则改为中毒效果而非凋零效果。",
   "vampiresdelight.configuration.blessingHelpsAgainstGhosts": "祝福效果驱散鬼魂",
   "vampiresdelight.configuration.blessingHelpsAgainstGhosts.tooltip": "祝福效果是否像驱散幻翼一样驱散鬼魂？",
   "vampiresdelight.configuration.armorDissolvesFully": "完全溶解脆弱的护甲",
-  "vampiresdelight.configuration.armorDissolvesFully.tooltip": "皮革、锁链等“脆弱”护甲在溶解效果下是否会被完全溶解？",
+  "vampiresdelight.configuration.armorDissolvesFully.tooltip": "皮革、锁链等“脆弱”的护甲在溶解效果下是否会被完全溶解？",
 
   "vampiresdelight.configuration.enchantments": "附魔",
   "vampiresdelight.configuration.vampireBiteMaxHealingValue": "吸血鬼之咬最大治疗量",
