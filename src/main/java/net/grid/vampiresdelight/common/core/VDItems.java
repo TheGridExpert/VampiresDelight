@@ -73,7 +73,7 @@ public class VDItems {
 
     public static final RegistryObject<VampireConsumableItem> ORCHID_CREAM_SOUP = ITEMS.register("orchid_cream_soup", () -> new VampireConsumableItem(bowlFoodItem(VDFoodValues.NASTY_BLINDNESS)).orientation(FoodOrientation.VAMPIRE).vampireFood(VDFoodValues.ORCHID_CREAM_SOUP));
     public static final RegistryObject<VampireConsumableItem> BLACK_MUSHROOM_SOUP = ITEMS.register("black_mushroom_soup", () -> new VampireConsumableItem(bowlFoodItem(VDFoodValues.NASTY_DARKNESS)).orientation(FoodOrientation.VAMPIRE).vampireFood(VDFoodValues.BLACK_MUSHROOM_SOUP));
-    public static final RegistryObject<HunterConsumableItem> GARLIC_SOUP = ITEMS.register("garlic_soup", () -> new HunterConsumableItem(bowlFoodItem(VDFoodValues.GARLIC_SOUP)).orientation(FoodOrientation.HUNTER).containsGarlic());
+    public static final RegistryObject<HunterConsumableItem> GARLIC_SOUP = ITEMS.register("garlic_soup", () -> new HunterConsumableItem(foodItem(VDFoodValues.GARLIC_SOUP)).orientation(FoodOrientation.HUNTER).containsGarlic());
     public static final RegistryObject<HunterConsumableItem> BORSCHT = ITEMS.register("borscht", () -> new HunterConsumableItem(bowlFoodItem(VDFoodValues.BORSCHT)).orientation(FoodOrientation.HUNTER).containsGarlic());
 
     public static final RegistryObject<VampireConsumableItem> ORCHID_CURRY = ITEMS.register("orchid_curry", () -> new VampireConsumableItem(bowlFoodItem(VDFoodValues.NASTY_BLINDNESS)).orientation(FoodOrientation.VAMPIRE).vampireFood(VDFoodValues.ORCHID_CURRY));

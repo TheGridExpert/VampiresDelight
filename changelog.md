@@ -11,6 +11,7 @@
 - Holding the use key while sneaking no longer repeatedly places and picks up a drink bottle;
 - Huge Black Mushrooms now only grow on suitable soil and if there is enough space for the whole mushroom;
 - Food from the mod eaten by vampires now counts towards statistics and advancements;
+- Garlic Soup, which is served in bread, no longer returns a Bowl when eaten;
 
 ## 0.1.13c
 
