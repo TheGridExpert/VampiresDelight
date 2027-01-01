@@ -14,6 +14,8 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.function.BiPredicate;
 
 public class HugeBlackMushroomFeature extends Feature<NoneFeatureConfiguration> {
@@ -43,15 +45,15 @@ public class HugeBlackMushroomFeature extends Feature<NoneFeatureConfiguration> 
             originPos = originPos.below();
         }
 
-        // Abandoned if the mushroom can't be placed on this block or there isn't enough space
-        if (!(placeOn.test(worldLevel, originPos) || this.checkSpace(worldLevel, originPos.above()))) {
+        if (!placeOn.test(worldLevel, originPos)) {
             return false;
         }
 
         BlockPos pos = originPos.above();
+        Map<BlockPos, BlockState> mushroomBlocks = new LinkedHashMap<>();
 
         for (int height = 0; height < stemHeight; height++) {
-            this.setBlock(worldLevel, pos.above(height), mushroomStem);
+            mushroomBlocks.put(pos.above(height), mushroomStem);
         }
 
         BlockPos highestPos = pos.offset(0, stemHeight, 0);
@@ -62,31 +64,31 @@ public class HugeBlackMushroomFeature extends Feature<NoneFeatureConfiguration> 
         BlockState capNoEast = mushroomCap.setValue(HugeMushroomBlock.EAST, false);
         BlockState capNoWest = mushroomCap.setValue(HugeMushroomBlock.WEST, false);
         // South
-        this.setBlock(worldLevel, highestPos.offset(-1, -1, 2), capNoNorth);
-        this.setBlock(worldLevel, highestPos.offset(0, -1, 2), capNoNorth);
-        this.setBlock(worldLevel, highestPos.offset(1, -1, 2), capNoNorth);
-        this.setBlock(worldLevel, highestPos.offset(0, 0, 2), capNoNorth);
+        mushroomBlocks.put(highestPos.offset(-1, -1, 2), capNoNorth);
+        mushroomBlocks.put(highestPos.offset(0, -1, 2), capNoNorth);
+        mushroomBlocks.put(highestPos.offset(1, -1, 2), capNoNorth);
+        mushroomBlocks.put(highestPos.offset(0, 0, 2), capNoNorth);
         // East
-        this.setBlock(worldLevel, highestPos.offset(2, -1, -1), capNoWest);
-        this.setBlock(worldLevel, highestPos.offset(2, -1, 0), capNoWest);
-        this.setBlock(worldLevel, highestPos.offset(2, -1, 1), capNoWest);
-        this.setBlock(worldLevel, highestPos.offset(2, 0, 0), capNoWest);
+        mushroomBlocks.put(highestPos.offset(2, -1, -1), capNoWest);
+        mushroomBlocks.put(highestPos.offset(2, -1, 0), capNoWest);
+        mushroomBlocks.put(highestPos.offset(2, -1, 1), capNoWest);
+        mushroomBlocks.put(highestPos.offset(2, 0, 0), capNoWest);
         // North
-        this.setBlock(worldLevel, highestPos.offset(-1, -1, -2), capNoSouth);
-        this.setBlock(worldLevel, highestPos.offset(0, -1, -2), capNoSouth);
-        this.setBlock(worldLevel, highestPos.offset(1, -1, -2), capNoSouth);
-        this.setBlock(worldLevel, highestPos.offset(0, 0, -2), capNoSouth);
+        mushroomBlocks.put(highestPos.offset(-1, -1, -2), capNoSouth);
+        mushroomBlocks.put(highestPos.offset(0, -1, -2), capNoSouth);
+        mushroomBlocks.put(highestPos.offset(1, -1, -2), capNoSouth);
+        mushroomBlocks.put(highestPos.offset(0, 0, -2), capNoSouth);
         // West
-        this.setBlock(worldLevel, highestPos.offset(-2, -1, -1), capNoEast);
-        this.setBlock(worldLevel, highestPos.offset(-2, -1, 0), capNoEast);
-        this.setBlock(worldLevel, highestPos.offset(-2, -1, 1), capNoEast);
-        this.setBlock(worldLevel, highestPos.offset(-2, 0, 0), capNoEast);
+        mushroomBlocks.put(highestPos.offset(-2, -1, -1), capNoEast);
+        mushroomBlocks.put(highestPos.offset(-2, -1, 0), capNoEast);
+        mushroomBlocks.put(highestPos.offset(-2, -1, 1), capNoEast);
+        mushroomBlocks.put(highestPos.offset(-2, 0, 0), capNoEast);
 
         // Makes the lowest cap part
         for (int x = -1; x <= 1; x++) {
             for (int z = -1; z <= 1; z++) {
                 for (int height = 0; height <= lowestPartHeight; height++) {
-                    this.setBlock(worldLevel, highestPos.offset(x, height, z), mushroomCap);
+                    mushroomBlocks.put(highestPos.offset(x, height, z), mushroomCap);
                 }
             }
         }
@@ -94,19 +96,25 @@ public class HugeBlackMushroomFeature extends Feature<NoneFeatureConfiguration> 
 
         // Makes the middle cap part
         for (int height = 1; height <= middlePartHeight + 1; height++) {
-            this.setBlock(worldLevel, highestPos.offset(0, height, 0), mushroomCap);
-            this.setBlock(worldLevel, highestPos.offset(1, height, 0), mushroomCap);
-            this.setBlock(worldLevel, highestPos.offset(-1, height, 0), mushroomCap);
-            this.setBlock(worldLevel, highestPos.offset(0, height, 1), mushroomCap);
-            this.setBlock(worldLevel, highestPos.offset(0, height, -1), mushroomCap);
+            mushroomBlocks.put(highestPos.offset(0, height, 0), mushroomCap);
+            mushroomBlocks.put(highestPos.offset(1, height, 0), mushroomCap);
+            mushroomBlocks.put(highestPos.offset(-1, height, 0), mushroomCap);
+            mushroomBlocks.put(highestPos.offset(0, height, 1), mushroomCap);
+            mushroomBlocks.put(highestPos.offset(0, height, -1), mushroomCap);
         }
         highestPos = highestPos.above(middlePartHeight);
 
         // Makes the top cap part
         for (int height = 1; height <= topPartHeight; height++) {
-            this.setBlock(worldLevel, highestPos.above(height), mushroomCap);
+            mushroomBlocks.put(highestPos.above(height), mushroomCap);
         }
 
+        // Abandoned if there isn't enough space for the whole mushroom
+        if (!mushroomBlocks.keySet().stream().allMatch(blockPos -> canPlaceAt(worldLevel, blockPos))) {
+            return false;
+        }
+
+        mushroomBlocks.forEach((blockPos, state) -> this.setBlock(worldLevel, blockPos, state));
         return true;
     }
 
@@ -116,17 +124,7 @@ public class HugeBlackMushroomFeature extends Feature<NoneFeatureConfiguration> 
         }
     }
 
-    public boolean checkSpace(WorldGenLevel level, BlockPos pos) {
-        for (int y = 0; y <= 13; y++) {
-            for (int x = -2; x <= 2; x++) {
-                for (int z = -2; z <= 2; z++) {
-                    BlockPos check = pos.offset(x, y, z);
-                    if (check.getY() >= 255 || !replace.test(level, check)) {
-                        return false;
-                    }
-                }
-            }
-        }
-        return true;
+    private static boolean canPlaceAt(WorldGenLevel level, BlockPos pos) {
+        return !level.isOutsideBuildHeight(pos) && replace.test(level, pos);
     }
 }
