@@ -10,6 +10,7 @@
 - Placed drink bottles can now be picked up with an item in the offhand;
 - Holding the use key while sneaking no longer repeatedly places and picks up a drink bottle;
 - Huge Black Mushrooms now only grow on suitable soil and if there is enough space for the whole mushroom;
+- Food from the mod eaten by vampires now counts towards statistics and advancements;
 
 ## 0.1.13c
 

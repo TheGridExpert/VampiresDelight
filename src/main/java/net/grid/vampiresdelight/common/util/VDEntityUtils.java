@@ -18,10 +18,13 @@ import net.grid.vampiresdelight.common.core.VDSounds;
 import net.grid.vampiresdelight.common.tag.VDEntityTags;
 import net.grid.vampiresdelight.common.tag.VDItemTags;
 import net.grid.vampiresdelight.common.world.item.FactionConsumableItem;
+import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -65,6 +68,10 @@ public class VDEntityUtils {
             addFoodEffects(foodProperties, level, consumer);
 
             if (consumer instanceof Player player) {
+                if (player instanceof ServerPlayer serverPlayer) {
+                    CriteriaTriggers.CONSUME_ITEM.trigger(serverPlayer, stack);
+                }
+                player.awardStat(Stats.ITEM_USED.get(stack.getItem()));
                 if (!player.getAbilities().instabuild) {
                     stack.shrink(1);
                 }
@@ -76,6 +83,7 @@ public class VDEntityUtils {
         }
     }
 
+    @SuppressWarnings("deprecation")
     private static void feedVampire(ItemStack stack, Level level, LivingEntity consumer, FoodProperties foodProperties) {
         if (consumer instanceof Player player) {
             VampirePlayer.get(player).drinkBlood(foodProperties.getNutrition(), foodProperties.getSaturationModifier(), true, new DrinkBloodContext(stack));
