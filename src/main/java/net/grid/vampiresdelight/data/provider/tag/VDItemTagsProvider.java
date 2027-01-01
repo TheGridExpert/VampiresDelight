@@ -31,6 +31,23 @@ public class VDItemTagsProvider extends ItemTagsProvider {
         // Vampire's Delight
         tag(VDItemTags.BLOOD_FOOD);
 
+        tag(VDItemTags.SPILLS_SPARE_BLOOD)
+                .add(VDItems.BLOOD_SYRUP.get())
+                .add(VDItems.BLOOD_WINE_GLASS.get())
+                .add(VDItems.MULLED_WINE_GLASS.get())
+                .add(VDItems.HEART_PIECES.get())
+                .add(VDItems.BLOOD_DOUGH.get())
+                .add(VDItems.BLOOD_BAGEL.get())
+                .add(VDItems.BAGEL_SANDWICH.get())
+                .add(VDItems.BLOOD_SAUSAGE.get())
+                .add(VDItems.BLOOD_HOT_DOG.get())
+                .add(VDItems.BLOOD_PIE_SLICE.get())
+                .add(VDItems.CURSED_CUPCAKE.get())
+                .add(VDItems.TRICOLOR_DANGO.get())
+                .add(VDItems.DARK_ICE_CREAM.get())
+                .add(VDItems.PURE_SORBET.get())
+                .add(VDItems.WEIRD_JELLY.get());
+
         tag(VDItemTags.BEER_BOTTLES).add(VDItems.DANDELION_BEER_BOTTLE.get());
         tag(VDItemTags.WINE_BOTTLES).add(VDItems.BLOOD_WINE_BOTTLE.get());
         tag(VDItemTags.WINE_SHELF_BOTTLES).addTags(VDItemTags.BEER_BOTTLES, VDItemTags.WINE_BOTTLES);

@@ -2,6 +2,16 @@
 
 ## 0.1.13d
 
+### Changed
+- Only vampire food that contains blood now returns extra blood into blood bottles, configurable with the `vampiresdelight:spills_spare_blood` item tag;
+- Changed food values:
+  - **Blood Syrup**: `4,5` to `3` for vampires;
+  - **Tricolor Dango**: saturation modifier: `1,4` to `0,8`;
+- Changed food effects:
+  - **Cursed Cupcake**: changed `Regeneration for 5 seconds` to `10 seconds`;
+  - **Pure Sorbet**: changed `Fog Vision for 2 minutes` to `3 minutes`;
+  - **Garlic Soup**, **Borscht** and **Orchid Curry**: changed `Nourishment for 3 minutes` to `5 minutes`;
+
 ### Fixed
 - Vampire Bite can now be applied to vampire swords in an anvil again;
 - Pouring a drink no longer consumes random items lying nearby, only Glass Bottles are picked up;

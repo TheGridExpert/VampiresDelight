@@ -11,6 +11,9 @@ public class VDItemTags {
     // Food items that vampires should be able to consume. Empty by default, but can be used by other mods.
     public static final TagKey<Item> BLOOD_FOOD = tag("blood_food");
 
+    // Vampire food from the mod that contains blood, so the spare part of it goes into blood bottles. Spare blood from other food is lost.
+    public static final TagKey<Item> SPILLS_SPARE_BLOOD = tag("spills_spare_blood");
+
     // Bottle items that can be placed on Wine Shelves.
     public static final TagKey<Item> WINE_SHELF_BOTTLES = tag("wine_shelf_bottles");
     public static final TagKey<Item> BEER_BOTTLES = tag("beer_bottles");

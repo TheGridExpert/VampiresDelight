@@ -73,7 +73,7 @@ public class VDFoodValues {
             .effect(() -> new MobEffectInstance(MobEffects.BLINDNESS, MOMENT_DURATION), 1.0F).build();
 
     public static final FoodProperties BLOOD_SYRUP = new FoodProperties.Builder()
-            .nutrition(9).alwaysEat().build();
+            .nutrition(6).alwaysEat().build();
 
     public static final FoodProperties MULLED_WINE_GLASS_VAMPIRE = new FoodProperties.Builder().alwaysEat()
             .nutrition(8).saturationMod(0.7f)
@@ -142,7 +142,7 @@ public class VDFoodValues {
 
     public static final FoodProperties CURSED_CUPCAKE = new FoodProperties.Builder()
             .nutrition(10).saturationMod(0.8f).fast().alwaysEat()
-            .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 100), 1.0F).build();
+            .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, MOMENT_DURATION), 1.0F).build();
 
     public static final FoodProperties BLOOD_PIE_SLICE = new FoodProperties.Builder()
             .nutrition(7).saturationMod(0.6f).fast()
@@ -150,10 +150,10 @@ public class VDFoodValues {
 
     public static final FoodProperties PURE_SORBET = new FoodProperties.Builder()
             .nutrition(8).saturationMod(0.8f).fast().alwaysEat()
-            .effect(() -> new MobEffectInstance(VDEffects.FOG_VISION.get(), 2400), 1.0F).build();
+            .effect(() -> new MobEffectInstance(VDEffects.FOG_VISION.get(), MEDIUM_DURATION), 1.0F).build();
 
     public static final FoodProperties TRICOLOR_DANGO = new FoodProperties.Builder()
-            .nutrition(12).saturationMod(1.4f).fast().build();
+            .nutrition(12).saturationMod(0.8f).fast().build();
 
     public static final FoodProperties DARK_ICE_CREAM = new FoodProperties.Builder()
             .nutrition(9).saturationMod(0.8f).fast().alwaysEat()
@@ -220,17 +220,17 @@ public class VDFoodValues {
 
     public static final FoodProperties GARLIC_SOUP = new FoodProperties.Builder()
             .nutrition(14).saturationMod(0.75f)
-            .effect(() -> nourishment(MEDIUM_DURATION), 1.0F).build();
+            .effect(() -> nourishment(LONG_DURATION), 1.0F).build();
 
     public static final FoodProperties BORSCHT = new FoodProperties.Builder()
             .nutrition(16).saturationMod(0.75f)
-            .effect(() -> nourishment(MEDIUM_DURATION), 1.0F)
+            .effect(() -> nourishment(LONG_DURATION), 1.0F)
             .effect(() -> new MobEffectInstance(MobEffects.ABSORPTION, 1800), 1.0F).build();
 
     // Plated Foods
     public static final FoodProperties ORCHID_CURRY = new FoodProperties.Builder()
             .nutrition(14).saturationMod(0.75f)
-            .effect(() -> nourishment(MEDIUM_DURATION), 1.0F).build();
+            .effect(() -> nourishment(LONG_DURATION), 1.0F).build();
 
     public static final FoodProperties BLACK_MUSHROOM_NOODLES = new FoodProperties.Builder()
             .nutrition(14).saturationMod(0.75f)

@@ -85,10 +85,11 @@ public class VDEntityUtils {
 
     @SuppressWarnings("deprecation")
     private static void feedVampire(ItemStack stack, Level level, LivingEntity consumer, FoodProperties foodProperties) {
+        boolean useRemaining = stack.is(VDItemTags.SPILLS_SPARE_BLOOD);
         if (consumer instanceof Player player) {
-            VampirePlayer.get(player).drinkBlood(foodProperties.getNutrition(), foodProperties.getSaturationModifier(), true, new DrinkBloodContext(stack));
+            VampirePlayer.get(player).drinkBlood(foodProperties.getNutrition(), foodProperties.getSaturationModifier(), useRemaining, new DrinkBloodContext(stack));
         } else if (consumer instanceof IVampire vampire) {
-            vampire.drinkBlood(foodProperties.getNutrition(), foodProperties.getSaturationModifier(), true, new DrinkBloodContext(stack));
+            vampire.drinkBlood(foodProperties.getNutrition(), foodProperties.getSaturationModifier(), useRemaining, new DrinkBloodContext(stack));
         }
         level.playSound(null, consumer.getX(), consumer.getY(), consumer.getZ(), SoundEvents.PLAYER_BURP, SoundSource.PLAYERS, 0.5F, consumer.getRandom().nextFloat() * 0.1F + 0.9F);
     }
