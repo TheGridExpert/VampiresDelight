@@ -114,7 +114,7 @@ public class TooltipEventHandler {
     }
 
     private static boolean hasHunterMargin(Item item, Player player) {
-        return (item instanceof GarlicBreadItem || item instanceof FactionConsumableItem factionItem && factionItem.getOrientation() == FoodOrientation.HUNTER) && player != null && Helper.isVampire(player) || VDClientConfig.HUNTER_TOOLTIPS_FOR_EVERYONE.get();
+        return (item instanceof GarlicBreadItem || item instanceof FactionConsumableItem factionItem && factionItem.getOrientation() == FoodOrientation.HUNTER) && (player != null && Helper.isVampire(player) || VDClientConfig.HUNTER_TOOLTIPS_FOR_EVERYONE.get());
     }
 
     private static boolean hasWerewolfMargin(Item item, Player player) {

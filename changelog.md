@@ -12,6 +12,11 @@
 - Huge Black Mushrooms now only grow on suitable soil and if there is enough space for the whole mushroom;
 - Food from the mod eaten by vampires now counts towards statistics and advancements;
 - Garlic Soup, which is served in bread, no longer returns a Bowl when eaten;
+- The `hunterTooltipsForEveryone` config option now works correctly and only affects hunter food;
+
+### Translations
+- Fixed:
+  - zh_Cn (Thanks, pangbaijuner and chairs!);
 
 ## 0.1.13c
 
