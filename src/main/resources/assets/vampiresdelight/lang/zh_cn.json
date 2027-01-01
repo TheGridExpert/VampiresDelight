@@ -8,7 +8,7 @@
   "block.vampiresdelight.bloody_soil": "血染泥土",
   "block.vampiresdelight.bloody_soil_farmland": "血染耕地",
   "block.vampiresdelight.vampire_orchid_crop": "生长中的吸血鬼兰花",
-  "block.vampiresdelight.spirit_lantern": "吸血鬼灵魂灯笼",
+  "block.vampiresdelight.spirit_lantern": "灵魂灯笼",
   "block.vampiresdelight.dark_spruce_cabinet": "血杉橱柜",
   "block.vampiresdelight.cursed_spruce_cabinet": "诅咒云杉橱柜",
   "block.vampiresdelight.jacaranda_cabinet": "蓝花楹橱柜",
@@ -136,7 +136,7 @@
   "entity.vampiresdelight.alchemical_cocktail": "炼金鸡尾酒",
 
   "effect.vampiresdelight.blessing": "祝福",
-  "effect.vampiresdelight.blessing.description": "从恶灵的手中保护你，譬如幻翼与鬼魂",
+  "effect.vampiresdelight.blessing.description": "从邪灵的手中保护你，譬如幻翼与鬼魂",
 
   "item.minecraft.potion.effect.blessing": "祝福药水",
   "item.minecraft.splash_potion.effect.blessing": "喷溅型祝福药水",
@@ -283,7 +283,7 @@
   "vampiresdelight.configuration.enableFDFoodEffectsDespiteFaction": "忽略阵营仍启用食物效果",
   "vampiresdelight.configuration.enableFDFoodEffectsDespiteFaction.tooltip": "若启用，所有玩家都会获得农夫乐事食物的效果，无论所属阵营。例如吸血鬼仍可获得效果，但不会恢复饥饿值。",
   "vampiresdelight.configuration.overrideFoodPropertiesForFactions": "按阵营覆写食物属性",
-  "vampiresdelight.configuration.overrideFoodPropertiesForFactions.tooltip": "本模组是否覆写所有原版与修改后的物品以使用“种族专属”（faction-specific）属性？ 打开这个设置会令本模组的组件适用于任何物品。比如，若一个物品具有`vampiresdelight:vampire_food`数据组件，将使用来自这一个组件的值而非吸血鬼默认的组件。当它造成冲突时关闭这个选项。",
+  "vampiresdelight.configuration.overrideFoodPropertiesForFactions.tooltip": "本模组是否覆写所有原版与修改后的物品以使用“阵营专属”属性？ 打开这个设置会令本模组的组件适用于任何物品。比如，若一个物品具有`吸血鬼食物`数据组件，将使用来自这一个组件的值而非吸血鬼默认的组件。当它造成冲突时关闭这个选项。",
   
   "vampiresdelight.configuration.blocks": "方块",
   "vampiresdelight.configuration.bloodySoilBoostChance": "血染耕地催生概率",
@@ -328,8 +328,8 @@
   "vampiresdelight.configuration.cookingPotInHunterCampSpawnChance.tooltip": "猎人营地的营火上生成烹饪锅的概率。",
 
   "vampiresdelight.configuration.general": "通用",
-  "vampiresdelight.configuration.spiritLanternFogDistanceMultiplier": "吸血鬼灵魂灯笼雾中视距倍率",
-  "vampiresdelight.configuration.spiritLanternFogDistanceMultiplier.tooltip": "吸血鬼灵魂灯笼使雾中可视距离增加多少。设为 0.0 可关闭。该值是加到原距离上，而不是相乘。例如 0.4 表示视距增加 40%。",
+  "vampiresdelight.configuration.spiritLanternFogDistanceMultiplier": "灵魂灯笼雾中视距倍率",
+  "vampiresdelight.configuration.spiritLanternFogDistanceMultiplier.tooltip": "灵魂灯笼使雾中可视距离增加多少。设为 0.0 可关闭。该值是加到原距离上，而不是相乘。例如 0.4 表示视距增加 40%。",
 
   "vampiresdelight.configuration.tooltips": "提示框",
   "vampiresdelight.configuration.coloredTooltips": "带颜色的提示框",
