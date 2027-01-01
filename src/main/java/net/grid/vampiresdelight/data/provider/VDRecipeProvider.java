@@ -1,5 +1,6 @@
 package net.grid.vampiresdelight.data.provider;
 
+import com.google.gson.JsonObject;
 import de.teamlapen.vampirism.core.ModBlocks;
 import de.teamlapen.vampirism.core.ModItems;
 import de.teamlapen.vampirism.core.ModTags;
@@ -32,13 +33,18 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.ToolActions;
+import net.minecraftforge.common.crafting.CraftingHelper;
 import net.minecraftforge.common.crafting.StrictNBTIngredient;
+import net.minecraftforge.common.crafting.conditions.ICondition;
+import net.minecraftforge.common.crafting.conditions.ModLoadedCondition;
 import net.minecraftforge.registries.ForgeRegistries;
+import org.jetbrains.annotations.Nullable;
 import vectorwing.farmersdelight.client.recipebook.CookingPotRecipeBookTab;
 import vectorwing.farmersdelight.common.crafting.ingredient.ToolActionIngredient;
 import vectorwing.farmersdelight.data.builder.CookingPotRecipeBuilder;
@@ -49,6 +55,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
+
+import static net.grid.vampiresdelight.common.util.VDIntegrationUtils.WEREWOLVES;
 
 public class VDRecipeProvider extends RecipeProvider {
 
@@ -180,7 +188,7 @@ public class VDRecipeProvider extends RecipeProvider {
                 .define('_', de.teamlapen.werewolves.core.ModBlocks.JACARANDA_SLAB.get())
                 .define('D', de.teamlapen.werewolves.core.ModBlocks.JACARANDA_TRAPDOOR.get())
                 .unlockedBy(hasBlock(de.teamlapen.werewolves.core.ModBlocks.JACARANDA_TRAPDOOR.get()), has(de.teamlapen.werewolves.core.ModBlocks.JACARANDA_TRAPDOOR.get()))
-                .save(consumer);
+                .save(whenModLoaded(WEREWOLVES, consumer));
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, VDBlocks.MAGIC_CABINET.getOrThrow())
                 .pattern("___")
                 .pattern("D D")
@@ -188,7 +196,7 @@ public class VDRecipeProvider extends RecipeProvider {
                 .define('_', de.teamlapen.werewolves.core.ModBlocks.MAGIC_SLAB.get())
                 .define('D', de.teamlapen.werewolves.core.ModBlocks.MAGIC_TRAPDOOR.get())
                 .unlockedBy(hasBlock(de.teamlapen.werewolves.core.ModBlocks.MAGIC_TRAPDOOR.get()), has(de.teamlapen.werewolves.core.ModBlocks.MAGIC_TRAPDOOR.get()))
-                .save(consumer);
+                .save(whenModLoaded(WEREWOLVES, consumer));
 
         wineShelfRecipe(VDBlocks.OAK_WINE_SHELF.get(), Blocks.OAK_SLAB, Blocks.OAK_PLANKS, consumer);
         wineShelfRecipe(VDBlocks.SPRUCE_WINE_SHELF.get(), Blocks.SPRUCE_SLAB, Blocks.SPRUCE_PLANKS, consumer);
@@ -203,8 +211,8 @@ public class VDRecipeProvider extends RecipeProvider {
         wineShelfRecipe(VDBlocks.WARPED_WINE_SHELF.get(), Blocks.WARPED_SLAB, Blocks.WARPED_PLANKS, consumer);
         wineShelfRecipe(VDBlocks.CURSED_SPRUCE_WINE_SHELF.get(), ModBlocks.CURSED_SPRUCE_SLAB.get(), ModBlocks.CURSED_SPRUCE_PLANKS.get(), consumer);
         wineShelfRecipe(VDBlocks.DARK_SPRUCE_WINE_SHELF.get(), ModBlocks.DARK_SPRUCE_SLAB.get(), ModBlocks.DARK_SPRUCE_PLANKS.get(), consumer);
-        wineShelfRecipe(VDBlocks.JACARANDA_WINE_SHELF.getOrThrow(), de.teamlapen.werewolves.core.ModBlocks.JACARANDA_SLAB.get(), de.teamlapen.werewolves.core.ModBlocks.JACARANDA_PLANKS.get(), consumer);
-        wineShelfRecipe(VDBlocks.MAGIC_WINE_SHELF.getOrThrow(), de.teamlapen.werewolves.core.ModBlocks.MAGIC_SLAB.get(), de.teamlapen.werewolves.core.ModBlocks.MAGIC_PLANKS.get(), consumer);
+        wineShelfRecipe(VDBlocks.JACARANDA_WINE_SHELF.getOrThrow(), de.teamlapen.werewolves.core.ModBlocks.JACARANDA_SLAB.get(), de.teamlapen.werewolves.core.ModBlocks.JACARANDA_PLANKS.get(), whenModLoaded(WEREWOLVES, consumer));
+        wineShelfRecipe(VDBlocks.MAGIC_WINE_SHELF.getOrThrow(), de.teamlapen.werewolves.core.ModBlocks.MAGIC_SLAB.get(), de.teamlapen.werewolves.core.ModBlocks.MAGIC_PLANKS.get(), whenModLoaded(WEREWOLVES, consumer));
 
         barStoolRecipe(VDBlocks.WHITE_BAR_STOOL.get(), Blocks.WHITE_WOOL, consumer);
         barStoolRecipe(VDBlocks.ORANGE_BAR_STOOL.get(), Blocks.ORANGE_WOOL, consumer);
@@ -253,7 +261,7 @@ public class VDRecipeProvider extends RecipeProvider {
                 .define('M', SILVER_INGOT)
                 .define('S', Items.STICK)
                 .unlockedBy("has_silver_ingot", has(SILVER_INGOT))
-                .save(consumer);
+                .save(whenModLoaded(WEREWOLVES, consumer));
     }
 
     private static void recipesMaterials(Consumer<FinishedRecipe> consumer) {
@@ -372,7 +380,7 @@ public class VDRecipeProvider extends RecipeProvider {
                 .requires(CROPS_RICE)
                 .requires(CROPS_RICE)
                 .unlockedBy(hasItem(de.teamlapen.werewolves.core.ModItems.WOLF_BERRIES.get()), has(de.teamlapen.werewolves.core.ModItems.WOLF_BERRIES.get()))
-                .save(consumer);
+                .save(whenModLoaded(WEREWOLVES, consumer));
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, VDItems.WOLF_BERRY_ICE_CREAM.getOrThrow(), 1)
                 .requires(de.teamlapen.werewolves.core.ModItems.WOLF_BERRIES.get())
                 .requires(de.teamlapen.werewolves.core.ModItems.WOLF_BERRIES.get())
@@ -381,7 +389,7 @@ public class VDRecipeProvider extends RecipeProvider {
                 .requires(Items.SUGAR)
                 .requires(Items.BOWL)
                 .unlockedBy(hasItem(de.teamlapen.werewolves.core.ModItems.WOLF_BERRIES.get()), has(de.teamlapen.werewolves.core.ModItems.WOLF_BERRIES.get()))
-                .save(consumer);
+                .save(whenModLoaded(WEREWOLVES, consumer));
     }
 
     private static void recipesPouring(Consumer<FinishedRecipe> consumer) {
@@ -700,10 +708,10 @@ public class VDRecipeProvider extends RecipeProvider {
 
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(VDItems.SILVER_KNIFE.getOrThrow()), RecipeCategory.MISC, de.teamlapen.werewolves.core.ModItems.SILVER_NUGGET.get(), 0.1F, NORMAL_COOKING)
                 .unlockedBy(hasItem(VDItems.SILVER_KNIFE.getOrThrow()), InventoryChangeTrigger.TriggerInstance.hasItems(VDItems.SILVER_KNIFE.getOrThrow()))
-                .save(consumer, ResourceLocation.fromNamespaceAndPath(VampiresDelight.MODID, "silver_nugget_from_smelting_knife"));
+                .save(whenModLoaded(WEREWOLVES, consumer), ResourceLocation.fromNamespaceAndPath(VampiresDelight.MODID, "silver_nugget_from_smelting_knife"));
         SimpleCookingRecipeBuilder.blasting(Ingredient.of(VDItems.SILVER_KNIFE.getOrThrow()), RecipeCategory.MISC, de.teamlapen.werewolves.core.ModItems.SILVER_NUGGET.get(), 0.1F, FAST_COOKING)
                 .unlockedBy(hasItem(VDItems.SILVER_KNIFE.getOrThrow()), InventoryChangeTrigger.TriggerInstance.hasItems(VDItems.SILVER_KNIFE.getOrThrow()))
-                .save(consumer, ResourceLocation.fromNamespaceAndPath(VampiresDelight.MODID, "silver_nugget_from_blasting_knife"));
+                .save(whenModLoaded(WEREWOLVES, consumer), ResourceLocation.fromNamespaceAndPath(VampiresDelight.MODID, "silver_nugget_from_blasting_knife"));
     }
 
     private static void recipesWeaponTable(Consumer<FinishedRecipe> consumer) {
@@ -739,6 +747,10 @@ public class VDRecipeProvider extends RecipeProvider {
                 .bloodOilIngredient()
                 .input(potion(VDPotions.DISSOLVING.get(), VDPotions.LONG_DISSOLVING.get(), VDPotions.STRONG_DISSOLVING.get()))
                 .build(consumer, ResourceLocation.fromNamespaceAndPath(VampiresDelight.MODID, "dissolving_oil"));
+    }
+
+    private static Consumer<FinishedRecipe> whenModLoaded(String modId, Consumer<FinishedRecipe> consumer) {
+        return recipe -> consumer.accept(new ConditionalFinishedRecipe(recipe, new ModLoadedCondition(modId)));
     }
 
     private static void wineShelfRecipe(Block wineShelfBlock, Block slabBlock, Block planksBlock, Consumer<FinishedRecipe> consumer) {
@@ -849,5 +861,38 @@ public class VDRecipeProvider extends RecipeProvider {
 
     private static String hasBlock(Block block) {
         return "has_" + blockName(block);
+    }
+
+    private record ConditionalFinishedRecipe(FinishedRecipe recipe, ICondition condition) implements FinishedRecipe {
+
+        @Override
+        public void serializeRecipeData(JsonObject json) {
+            recipe.serializeRecipeData(json);
+            json.add("conditions", CraftingHelper.serialize(new ICondition[]{condition}));
+        }
+
+        @Override
+        public ResourceLocation getId() {
+            return recipe.getId();
+        }
+
+        @Override
+        public RecipeSerializer<?> getType() {
+            return recipe.getType();
+        }
+
+        @Override
+        public @Nullable JsonObject serializeAdvancement() {
+            JsonObject json = recipe.serializeAdvancement();
+            if (json != null) {
+                json.add("conditions", CraftingHelper.serialize(new ICondition[]{condition}));
+            }
+            return json;
+        }
+
+        @Override
+        public @Nullable ResourceLocation getAdvancementId() {
+            return recipe.getAdvancementId();
+        }
     }
 }

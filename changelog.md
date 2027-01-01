@@ -14,6 +14,7 @@
 - Garlic Soup, which is served in bread, no longer returns a Bowl when eaten;
 - The `hunterTooltipsForEveryone` config option now works correctly and only affects hunter food;
 - Alchemical Cocktail's ground fire and breaking sound are no longer triggered twice when it hits an entity;
+- Recipes that require Werewolves no longer cause errors in the log when the mod isn't installed;
 
 ### Translations
 - Fixed:

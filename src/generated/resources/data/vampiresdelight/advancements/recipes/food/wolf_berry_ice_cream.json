@@ -1,5 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "werewolves"
+    }
+  ],
   "criteria": {
     "has_the_recipe": {
       "conditions": {
