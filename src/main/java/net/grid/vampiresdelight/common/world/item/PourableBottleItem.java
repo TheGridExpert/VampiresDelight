@@ -1,6 +1,7 @@
 package net.grid.vampiresdelight.common.world.item;
 
 import net.grid.vampiresdelight.VampiresDelight;
+import net.grid.vampiresdelight.client.event.PourableBottleInputHandler;
 import net.grid.vampiresdelight.client.extension.PourableBottleItemExtension;
 import net.grid.vampiresdelight.common.core.VDAdvancementTriggers;
 import net.grid.vampiresdelight.common.core.VDSounds;
@@ -12,9 +13,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -24,6 +27,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -32,14 +36,15 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Consumer;
 
 /**
@@ -74,37 +79,47 @@ public class PourableBottleItem extends Item implements ICustomUseItem {
     }
 
     @Override
+    public InteractionResult useOn(UseOnContext context) {
+        Player player = context.getPlayer();
+        ItemStack bottle = context.getItemInHand();
+        if (player == null || !player.isSecondaryUseActive() || !getServingHeld(bottle).isEmpty()) {
+            return InteractionResult.PASS;
+        }
+
+        BlockPlaceContext placeContext = new BlockPlaceContext(context);
+        if (!placeContext.canPlace()) return InteractionResult.FAIL;
+
+        Level level = placeContext.getLevel();
+        BlockPos pos = placeContext.getClickedPos();
+        BlockState state = placedBottleBlock.getStateForPlacement(placeContext);
+        if (state == null || !level.isUnobstructed(state, pos, CollisionContext.of(player)) || !level.setBlock(pos, state, Block.UPDATE_ALL_IMMEDIATE)) {
+            return InteractionResult.FAIL;
+        }
+
+        placedBottleBlock.setPlacedBy(level, pos, state, player, bottle);
+        if (player instanceof ServerPlayer serverPlayer) {
+            CriteriaTriggers.PLACED_BLOCK.trigger(serverPlayer, pos, bottle);
+        }
+        SoundType soundType = state.getSoundType(level, pos, player);
+        level.playSound(player, pos, soundType.getPlaceSound(), SoundSource.BLOCKS, (soundType.getVolume() + 1.0F) / 2.0F, soundType.getPitch() * 0.8F);
+        level.gameEvent(GameEvent.BLOCK_PLACE, pos, GameEvent.Context.of(player, state));
+
+        if (!player.getAbilities().instabuild) {
+            bottle.shrink(1);
+        }
+        if (level.isClientSide) {
+            PourableBottleInputHandler.waitForUseKeyRelease();
+        }
+
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand pouringHand) {
         BlockHitResult hitResult = getPlayerPOVHitResult(level, player, ClipContext.Fluid.NONE);
         InteractionHand offHand = pouringHand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
         ItemStack pouringBottle = player.getItemInHand(pouringHand);
         ItemStack glassBottle = player.getItemInHand(offHand);
-
-        if (hitResult.getType() == HitResult.Type.BLOCK && player.isCrouching()) {
-            BlockPos blockPos = hitResult.getBlockPos();
-            BlockPos targetPos = blockPos.relative(hitResult.getDirection());
-            BlockState targetState = level.getBlockState(targetPos);
-            BlockPlaceContext placeContext = new BlockPlaceContext(level, player, pouringHand, pouringBottle, hitResult);
-            BlockState bottleBlockToPlace = placedBottleBlock.getStateForPlacement(placeContext);
-
-            if (targetState.canBeReplaced(placeContext) && bottleBlockToPlace != null) {
-                level.setBlock(targetPos, bottleBlockToPlace, Block.UPDATE_ALL);
-
-                bottleBlockToPlace.getBlock().setPlacedBy(level, targetPos, bottleBlockToPlace, player, pouringBottle);
-                if (player instanceof ServerPlayer serverPlayer) {
-                    CriteriaTriggers.PLACED_BLOCK.trigger(serverPlayer, targetPos, pouringBottle);
-                }
-                SoundType soundtype = bottleBlockToPlace.getSoundType(level, targetPos, player);
-                level.playSound(player, targetPos, soundtype.getPlaceSound(), SoundSource.BLOCKS, (soundtype.getVolume() + 1.0F) / 2.0F, soundtype.getPitch() * 0.8F);
-                level.gameEvent(GameEvent.BLOCK_PLACE, targetPos, GameEvent.Context.of(player, bottleBlockToPlace));
-
-                if (!player.getAbilities().instabuild) {
-                    pouringBottle.shrink(1);
-                }
-
-                return InteractionResultHolder.sidedSuccess(pouringBottle, level.isClientSide);
-            }
-        }
 
         if (!getServingHeld(pouringBottle).isEmpty()) {
             player.startUsingItem(pouringHand);
@@ -125,9 +140,10 @@ public class PourableBottleItem extends Item implements ICustomUseItem {
         ItemEntity pickUp = null;
 
         for (ItemEntity itemEntity : level.getEntitiesOfClass(ItemEntity.class, aabb)) {
-            if (!itemEntity.isAlive() && itemEntity.position().distanceTo(player.position()) > 3 && !itemEntity.isAlive() && itemEntity.getItem().getItem() != servingContainer) {
-                continue;
-            }
+            if (!itemEntity.isAlive()) continue;
+            if (itemEntity.position().distanceTo(player.position()) > 3) continue;
+            if (!itemEntity.getItem().is(servingContainer)) continue;
+
             pickUp = itemEntity;
             break;
         }
@@ -187,6 +203,13 @@ public class PourableBottleItem extends Item implements ICustomUseItem {
     }
 
     @Override
+    public void onStopUsing(ItemStack stack, LivingEntity entity, int count) {
+        if (!entity.level().isClientSide && entity.isAlive()) {
+            releaseUsing(stack, entity.level(), entity, count);
+        }
+    }
+
+    @Override
     public boolean hasCustomUseEffects() {
         return true;
     }
@@ -221,7 +244,7 @@ public class PourableBottleItem extends Item implements ICustomUseItem {
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
         int remainingServings = stack.getMaxDamage() - stack.getDamageValue();
-        String itemPath = ForgeRegistries.ITEMS.getKey(this).getPath();
+        String itemPath = Optional.ofNullable(ForgeRegistries.ITEMS.getKey(this)).map(ResourceLocation::getPath).orElse("no_id");
         MutableComponent textTooltip = Component.translatable("tooltip." + VampiresDelight.MODID + "." + itemPath + (remainingServings == 1 ? ".single" : ".multiple"), remainingServings);
         tooltipComponents.add(textTooltip.withStyle(ChatFormatting.GRAY));
         VDTooltipUtils.addShiftTooltip("tooltip." + VampiresDelight.MODID + ".pourable_drink", tooltipComponents);

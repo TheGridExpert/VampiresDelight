@@ -4,6 +4,11 @@
 
 ### Fixed
 - Vampire Bite can now be applied to vampire swords in an anvil again;
+- Pouring a drink no longer consumes random items lying nearby, only Glass Bottles are picked up;
+- Glass Bottles are no longer lost when pouring is interrupted by switching slots, swapping hands or dropping the bottle;
+- Drink bottles now follow the correct block placement rules;
+- Placed drink bottles can now be picked up with an item in the offhand;
+- Holding the use key while sneaking no longer repeatedly places and picks up a drink bottle;
 
 ## 0.1.13c
 

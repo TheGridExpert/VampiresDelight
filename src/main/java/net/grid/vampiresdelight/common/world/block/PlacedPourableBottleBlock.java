@@ -1,5 +1,6 @@
 package net.grid.vampiresdelight.common.world.block;
 
+import net.grid.vampiresdelight.client.event.PourableBottleInputHandler;
 import net.grid.vampiresdelight.common.core.VDSounds;
 import net.grid.vampiresdelight.common.world.item.PourableBottleItem;
 import net.minecraft.core.BlockPos;
@@ -74,18 +75,23 @@ public class PlacedPourableBottleBlock extends Block implements SimpleWaterlogge
 
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if (!level.isClientSide && player.isCrouching()) {
-            ItemStack itemStack = getBottleStack(state);
-            if (player.getItemInHand(InteractionHand.MAIN_HAND).isEmpty()) {
-                player.setItemInHand(InteractionHand.MAIN_HAND, itemStack);
+        if (canBePickedUpBy(player)) {
+            if (level.isClientSide) {
+                PourableBottleInputHandler.waitForUseKeyRelease();
+            } else {
+                player.setItemInHand(InteractionHand.MAIN_HAND, getBottleStack(state));
                 level.playSound(null, pos, state.getBlock().getSoundType(state, level, pos, player).getPlaceSound(), SoundSource.BLOCKS, 1.0f, 1.0f);
                 level.removeBlock(pos, false);
-
-                return InteractionResult.SUCCESS;
             }
+
+            return InteractionResult.sidedSuccess(level.isClientSide);
         }
 
         return super.use(state, level, pos, player, hand, hitResult);
+    }
+
+    public static boolean canBePickedUpBy(Player player) {
+        return player.isSecondaryUseActive() && player.getMainHandItem().isEmpty();
     }
 
     @Override

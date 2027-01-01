@@ -5,6 +5,7 @@ import net.grid.vampiresdelight.VampiresDelight;
 import net.grid.vampiresdelight.common.core.VDAdvancementTriggers;
 import net.grid.vampiresdelight.common.core.VDBlocks;
 import net.grid.vampiresdelight.common.core.VDSounds;
+import net.grid.vampiresdelight.common.world.block.PlacedPourableBottleBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -20,6 +21,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.ToolActions;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.eventbus.api.Event;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
@@ -38,6 +41,13 @@ public class BlockEventHandler {
 
         if (arableBlock.is(ModTags.Blocks.CURSED_EARTH)) {
             event.setFinalState(VDBlocks.CURSED_FARMLAND.get().defaultBlockState());
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onPlacedBottlePickedUp(PlayerInteractEvent.RightClickBlock event) {
+        if (event.getUseBlock() == Event.Result.DEFAULT && event.getLevel().getBlockState(event.getPos()).getBlock() instanceof PlacedPourableBottleBlock && PlacedPourableBottleBlock.canBePickedUpBy(event.getEntity())) {
+            event.setUseBlock(Event.Result.ALLOW);
         }
     }
 
