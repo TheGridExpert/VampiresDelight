@@ -13,6 +13,7 @@
 - Food from the mod eaten by vampires now counts towards statistics and advancements;
 - Garlic Soup, which is served in bread, no longer returns a Bowl when eaten;
 - The `hunterTooltipsForEveryone` config option now works correctly and only affects hunter food;
+- Alchemical Cocktail's ground fire and breaking sound are no longer triggered twice when it hits an entity;
 
 ### Translations
 - Fixed:

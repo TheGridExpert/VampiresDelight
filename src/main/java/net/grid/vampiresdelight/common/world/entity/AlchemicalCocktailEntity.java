@@ -57,8 +57,6 @@ public class AlchemicalCocktailEntity extends ThrowableItemProjectile {
         Entity entity = result.getEntity();
         entity.hurt(damageSources().thrown(this, getOwner()), 0);
         entity.setSecondsOnFire(16);
-        setOnFire(result);
-        playSmashSound(this, isMetalPipe());
     }
 
     @Override
