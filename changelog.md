@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.13d
+
+### Fixed
+- Vampire Bite can now be applied to vampire swords in an anvil again;
+
 ## 0.1.13c
 
 ### Fixed

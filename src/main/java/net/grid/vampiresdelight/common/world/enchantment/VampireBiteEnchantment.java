@@ -44,6 +44,6 @@ public class VampireBiteEnchantment extends Enchantment {
 
     @Override
     public boolean canEnchant(ItemStack stack) {
-        return !VDCommonConfig.ENABLE_VAMPIRE_BITE.get() && super.canEnchant(stack);
+        return VDCommonConfig.ENABLE_VAMPIRE_BITE.get() && super.canEnchant(stack);
     }
 }
